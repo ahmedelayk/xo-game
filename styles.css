@@ -630,3 +630,76 @@ body.light .toast {
   background: #fff;
   color: #1c2340;
 }
+@media (max-width: 760px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+  .side-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 15px;
+  }
+  .score-heading {
+    grid-column: 1/-1;
+  }
+  .score-grid {
+    margin-top: 17px;
+  }
+  .mini-stats {
+    margin-top: 17px;
+    grid-column: 1/-1;
+  }
+  .side-divider,
+  .tip-card {
+    display: none;
+  }
+  .reset-scores {
+    grid-column: 1/-1;
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .game-panel {
+    padding: 20px 18px 16px;
+  }
+  .intro {
+    padding: 39px 0 29px;
+  }
+}
+@media (max-width: 420px) {
+  .app-shell {
+    width: calc(100% - 28px);
+  }
+  .topbar {
+    height: 68px;
+  }
+  .intro {
+    padding: 32px 0 25px;
+  }
+  .game-panel {
+    padding: 17px 13px 14px;
+    border-radius: 18px;
+  }
+  .board {
+    gap: 7px;
+  }
+  .cell {
+    border-radius: 13px;
+  }
+  .turn-card {
+    margin: 17px auto 15px;
+  }
+  .side-panel {
+    padding: 18px 15px;
+  }
+  .mini-stats > div {
+    grid-template-columns: 20px 1fr auto;
+    padding: 10px 7px;
+  }
+  .stat-label {
+    font-size: 9px;
+  }
+  .game-footer {
+    font-size: 8px;
+  }
+}
