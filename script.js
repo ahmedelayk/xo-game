@@ -1,0 +1,20 @@
+const cells = [...document.querySelectorAll('.cell')];
+const turnSymbol = document.getElementById('turnSymbol');
+const turnCaption = document.getElementById('turnCaption');
+const turnMessage = document.getElementById('turnMessage');
+const turnPulse = document.querySelector('.turn-pulse');
+const overlay = document.getElementById('resultOverlay');
+const resultTitle = document.getElementById('resultTitle');
+const resultText = document.getElementById('resultText');
+const soundToggle = document.getElementById('soundToggle');
+const themeToggle = document.getElementById('themeToggle');
+const toast = document.getElementById('toast');
+const wins = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+
+let board = Array(9).fill('');
+let current = 'X';
+let active = true;
+let soundOn = true;
+let scores = { X: 0, O: 0, draws: 0, games: 0 };
+let audioContext;
+let toastTimer;
