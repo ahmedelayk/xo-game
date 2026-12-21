@@ -145,3 +145,325 @@ h1 span {
   color: var(--muted);
   font-size: 14px;
 }
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.game-panel,
+.side-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+.game-panel {
+  padding: 23px 26px 17px;
+}
+.game-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mode-label {
+  justify-content: flex-start;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.live-dot,
+.player-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+.text-button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 11px "DM Sans";
+  cursor: pointer;
+  transition: 0.2s;
+}
+.text-button:hover {
+  color: var(--text);
+}
+.text-button:first-letter {
+  font-size: 16px;
+}
+.turn-card {
+  margin: 21px auto 19px;
+  width: min(100%, 340px);
+  min-height: 62px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg,
+    rgba(156, 140, 255, 0.09),
+    rgba(93, 224, 223, 0.045)
+  );
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 15px;
+  position: relative;
+  overflow: hidden;
+}
+.turn-symbol {
+  font: 700 26px "Space Grotesk";
+  width: 37px;
+  text-align: center;
+}
+.x-symbol {
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(93, 224, 223, 0.5);
+}
+.o-symbol {
+  color: var(--pink);
+  text-shadow: 0 0 18px rgba(255, 131, 182, 0.5);
+}
+.turn-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.turn-caption {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.turn-copy strong {
+  font: 600 13px "Space Grotesk";
+}
+.turn-pulse {
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(93, 224, 223, 0.08);
+}
+.board-wrap {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  position: relative;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  aspect-ratio: 1;
+}
+.cell {
+  border: 1px solid rgba(156, 169, 213, 0.13);
+  border-radius: 17px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.018)
+  );
+  color: var(--text);
+  font: 700 clamp(43px, 8vw, 65px) "Space Grotesk";
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.18s,
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.cell:not(.filled):hover {
+  transform: translateY(-3px);
+  border-color: rgba(156, 140, 255, 0.55);
+  background: rgba(156, 140, 255, 0.08);
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.13);
+}
+.cell:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+.cell.x {
+  color: var(--cyan);
+  text-shadow: 0 0 24px rgba(93, 224, 223, 0.48);
+}
+.cell.o {
+  color: var(--pink);
+  text-shadow: 0 0 24px rgba(255, 131, 182, 0.45);
+}
+.cell.filled {
+  cursor: default;
+}
+.cell.pop {
+  animation: pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.cell.winner {
+  background: rgba(156, 140, 255, 0.15);
+  border-color: rgba(174, 158, 255, 0.8);
+  box-shadow:
+    inset 0 0 25px rgba(156, 140, 255, 0.1),
+    0 0 24px rgba(156, 140, 255, 0.13);
+  animation: winnerPulse 0.8s ease-in-out infinite alternate;
+}
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+  color: var(--muted2);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.game-footer kbd {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+  color: var(--muted);
+  font: 10px "DM Sans";
+}
+.side-panel {
+  padding: 24px 21px;
+  display: flex;
+  flex-direction: column;
+}
+.score-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.score-heading .section-kicker {
+  justify-content: flex-start;
+  font-size: 9px;
+}
+.score-heading h2 {
+  font: 600 21px "Space Grotesk";
+  letter-spacing: -0.7px;
+  margin: 6px 0 0;
+}
+.score-heading h2 span {
+  color: var(--purple);
+}
+.trophy {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  background: rgba(156, 140, 255, 0.12);
+  color: var(--purple);
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+.score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 21px;
+}
+.score-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 13px 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.score-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.score-x .player-dot {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.score-o .player-dot {
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+}
+.score-card strong {
+  display: block;
+  font: 700 34px "Space Grotesk";
+  margin: 8px 0 0;
+}
+.score-card small {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted2);
+  font-weight: 800;
+}
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 11px;
+}
+.mini-stats > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 10px;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 4px;
+}
+.stat-icon {
+  font-size: 15px;
+}
+.draw-icon {
+  color: #b59cff;
+}
+.games-icon {
+  color: var(--cyan);
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+.mini-stats strong {
+  font: 600 13px "Space Grotesk";
+}
+.side-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 20px 0 15px;
+}
+.tip-card {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+.tip-spark {
+  color: #f4c66b;
+  font-size: 18px;
+}
+.tip-card strong {
+  font: 600 11px "Space Grotesk";
+}
+.tip-card p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.reset-scores {
+  margin-top: auto;
+  padding: 13px 0 0;
+  border: 0;
+  background: none;
+  color: var(--muted2);
+  font: 600 10px "DM Sans";
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+.reset-scores:hover {
+  color: var(--pink);
+}
