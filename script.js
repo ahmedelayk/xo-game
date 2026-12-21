@@ -122,3 +122,29 @@ function resetRound() {
     overlay.setAttribute('aria-hidden', 'true');
     updateTurn();
 }
+
+cells.forEach(cell => cell.addEventListener('click', () => makeMove(Number(cell.dataset.index))));
+document.getElementById('resetRound').addEventListener('click', resetRound);
+document.getElementById('playAgain').addEventListener('click', resetRound);
+document.getElementById('resetScores').addEventListener('click', () => {
+    if (window.confirm('Reset all scores? This will clear wins, draws, and games played.')) {
+        scores = { X: 0, O: 0, draws: 0, games: 0 };
+        updateScores();
+        resetRound();
+        showToast('All scores have been reset.');
+    }
+});
+soundToggle.addEventListener('click', () => {
+    soundOn = !soundOn;
+    document.getElementById('soundIcon').textContent = soundOn ? '♫' : '♪';
+    soundToggle.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+    showToast(soundOn ? 'Sound effects on.' : 'Sound effects off.');
+    if (soundOn) playTone('X');
+});
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    const light = document.body.classList.contains('light');
+    document.getElementById('themeIcon').textContent = light ? '☾' : '☼';
+    themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    showToast(`${light ? 'Light' : 'Dark'} theme enabled.`);
+});
