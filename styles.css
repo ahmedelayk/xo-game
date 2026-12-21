@@ -1,3 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+:root {
+  color-scheme: dark;
+  --bg: #0c1020;
+  --panel: rgba(22, 28, 49, 0.76);
+  --panel2: rgba(28, 35, 60, 0.7);
+  --line: rgba(163, 178, 220, 0.13);
+  --text: #f4f6ff;
+  --muted: #8992ad;
+  --muted2: #626d8c;
+  --purple: #9c8cff;
+  --cyan: #5de0df;
+  --pink: #ff83b6;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+* {
+  box-sizing: border-box;
 }
 body {
   margin: 0;
