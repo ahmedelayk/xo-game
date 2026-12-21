@@ -467,3 +467,15 @@ h1 span {
 .reset-scores:hover {
   color: var(--pink);
 }
+.page-footer {
+  text-align: center;
+  padding: 29px 0 24px;
+  color: var(--muted2);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.page-footer span {
+  color: var(--purple);
+  padding: 0 8px;
+}
