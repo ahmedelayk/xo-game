@@ -1,0 +1,33 @@
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #24264c 0%, transparent 50%), var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.ambient {
+  position: fixed;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -1;
+}
+.ambient-one {
+  background: #7758ff;
+  top: 20%;
+  left: -230px;
+}
+.ambient-two {
+  background: #00c9d4;
+  right: -230px;
+  bottom: 0;
+}
