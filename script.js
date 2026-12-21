@@ -148,3 +148,11 @@ themeToggle.addEventListener('click', () => {
     themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
     showToast(`${light ? 'Light' : 'Dark'} theme enabled.`);
 });
+document.addEventListener('keydown', event => {
+    if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (document.activeElement.tagName !== 'BUTTON') resetRound();
+    }
+    if (event.key === 'Escape' && overlay.classList.contains('show')) resetRound();
+});
+updateTurn();
+updateScores();
