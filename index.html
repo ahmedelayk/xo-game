@@ -20,6 +20,52 @@
       <h1>Make your <span>move.</span></h1>
       <p class="subtitle">A little strategy. A little rivalry. A lot of fun.</p>
     </section>
+
+    <section class="game-layout" aria-label="Tic Tac Toe game">
+      <div class="game-panel">
+        <div class="game-topline">
+          <div class="mode-label"><span class="live-dot"></span> LOCAL MULTIPLAYER</div>
+          <button class="text-button" id="resetRound">↻ <span>Restart round</span></button>
+        </div>
+
+        <div class="turn-card" id="turnCard" aria-live="polite">
+          <div class="turn-symbol x-symbol" id="turnSymbol">X</div>
+          <div class="turn-copy"><span class="turn-caption" id="turnCaption">PLAYER X'S TURN</span><strong id="turnMessage">Your move.</strong></div>
+          <div class="turn-pulse"></div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+            <button class="cell" role="gridcell" data-index="0" aria-label="Empty cell 1"></button>
+            <button class="cell" role="gridcell" data-index="1" aria-label="Empty cell 2"></button>
+            <button class="cell" role="gridcell" data-index="2" aria-label="Empty cell 3"></button>
+            <button class="cell" role="gridcell" data-index="3" aria-label="Empty cell 4"></button>
+            <button class="cell" role="gridcell" data-index="4" aria-label="Empty cell 5"></button>
+            <button class="cell" role="gridcell" data-index="5" aria-label="Empty cell 6"></button>
+            <button class="cell" role="gridcell" data-index="6" aria-label="Empty cell 7"></button>
+            <button class="cell" role="gridcell" data-index="7" aria-label="Empty cell 8"></button>
+            <button class="cell" role="gridcell" data-index="8" aria-label="Empty cell 9"></button>
+          </div>
+          <div class="win-line" id="winLine"></div>
+        </div>
+        <div class="game-footer"><span><kbd>R</kbd> restart round</span><span>TAKE TURNS · HAVE FUN</span></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="score-heading"><div><span class="section-kicker">THE SCOREBOARD</span><h2>Match stats<span>.</span></h2></div><span class="trophy">♛</span></div>
+        <div class="score-grid">
+          <div class="score-card score-x"><div class="score-card-top"><span class="player-dot"></span><span>PLAYER X</span></div><strong id="scoreX">0</strong><small>WINS</small></div>
+          <div class="score-card score-o"><div class="score-card-top"><span class="player-dot"></span><span>PLAYER O</span></div><strong id="scoreO">0</strong><small>WINS</small></div>
+        </div>
+        <div class="mini-stats">
+          <div><span class="stat-icon draw-icon">＝</span><span class="stat-label">Draws</span><strong id="draws">0</strong></div>
+          <div><span class="stat-icon games-icon">▦</span><span class="stat-label">Games played</span><strong id="games">0</strong></div>
+        </div>
+        <div class="side-divider"></div>
+        <div class="tip-card"><span class="tip-spark">✦</span><div><strong>Quick tip</strong><p>Control the center, watch the corners, and think one move ahead.</p></div></div>
+        <button class="reset-scores" id="resetScores">Reset all scores <span>↗</span></button>
+      </aside>
+    </section>
   </main>
 </body>
 </html>
