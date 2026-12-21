@@ -48,3 +48,100 @@ body {
   right: -230px;
   bottom: 0;
 }
+.app-shell {
+  width: min(1060px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.topbar {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(160, 173, 215, 0.09);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font:
+    700 25px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -1.5px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #9e8cff, #5de0df);
+  color: #11172a;
+  font-size: 19px;
+}
+.brand-dot {
+  color: var(--cyan);
+}
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+.icon-button {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font-size: 19px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+.intro {
+  text-align: center;
+  padding: 48px 0 36px;
+}
+.eyebrow,
+.section-kicker,
+.mode-label,
+.result-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.eyebrow-line {
+  width: 25px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--purple));
+}
+.eyebrow-line:last-child {
+  transform: rotate(180deg);
+}
+h1 {
+  font:
+    700 clamp(38px, 6vw, 56px)/1.1 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -2.8px;
+  margin: 15px 0 8px;
+}
+h1 span {
+  background: linear-gradient(100deg, #a18cff, #63dfe0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
