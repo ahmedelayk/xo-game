@@ -596,3 +596,37 @@ h1 span {
     transform: rotate(360deg);
   }
 }
+body.light {
+  color-scheme: light;
+  --bg: #eef1fa;
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel2: #fff;
+  --line: rgba(55, 67, 105, 0.13);
+  --text: #1c2340;
+  --muted: #6d7692;
+  --muted2: #929ab0;
+  --shadow: 0 24px 70px rgba(39, 52, 92, 0.1);
+  background:
+    radial-gradient(ellipse at 50% -20%, #d9d8ff 0%, transparent 55%), var(--bg);
+}
+body.light .game-panel,
+body.light .side-panel {
+  background: var(--panel);
+}
+body.light .cell {
+  background: rgba(255, 255, 255, 0.65);
+}
+body.light .turn-card {
+  background: linear-gradient(
+    110deg,
+    rgba(156, 140, 255, 0.11),
+    rgba(93, 190, 190, 0.08)
+  );
+}
+body.light .result-modal {
+  background: linear-gradient(145deg, #fff, #eef0ff);
+}
+body.light .toast {
+  background: #fff;
+  color: #1c2340;
+}
