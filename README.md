@@ -4,6 +4,12 @@ A modern, interactive Tic-Tac-Toe game built using **HTML, CSS, and Vanilla Java
 
 Challenge a friend, take turns, and see who gets three in a row!
 
+## Live Link
+[Play now](https://ahmedelayk.github.io/xo-game/)
+
+## Screenshot
+![Schreenshot from live link](./xo-live.png)
+
 ## Features
 
 - **Two-Player Mode:** Play against a friend on the same device.
